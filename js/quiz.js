@@ -43,9 +43,11 @@ function showQuizStep(){
     var el = document.getElementById('qs'+i);
     if(el) el.classList.toggle('show', i===quizStep);
   });
-  var pcts = [33,66,100];
-  var fill = document.getElementById('quizProgressFill');
-  if(fill) fill.style.width = (pcts[quizStep]||100) + '%';
+  var dots = document.querySelectorAll('#quizProgressDots .quiz-progress-dot');
+  dots.forEach(function(dot, i){
+    dot.classList.toggle('active', i===quizStep);
+    dot.setAttribute('aria-current', i===quizStep ? 'step' : 'false');
+  });
   var lbl = document.getElementById('quizProgressLabel');
   if(lbl) lbl.textContent = (currentLang==='en' ? 'Step ' : 'Крок ') + (quizStep+1) + (currentLang==='en' ? ' of 3' : ' із 3');
   var prev = document.getElementById('quizPrevBtn');
@@ -64,8 +66,11 @@ function showQuizResults(){
   if(res) res.classList.add('show');
   var nav = document.getElementById('quizNav');
   if(nav) nav.style.display = 'none';
-  var fill = document.getElementById('quizProgressFill');
-  if(fill) fill.style.width = '100%';
+  var dots = document.querySelectorAll('#quizProgressDots .quiz-progress-dot');
+  dots.forEach(function(dot, i){
+    dot.classList.toggle('active', i===2);
+    dot.setAttribute('aria-current', i===2 ? 'step' : 'false');
+  });
   var lbl = document.getElementById('quizProgressLabel');
   if(lbl) lbl.textContent = currentLang==='en' ? 'Results' : 'Результати';
 

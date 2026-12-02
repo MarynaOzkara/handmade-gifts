@@ -384,7 +384,11 @@
     </div>
     <div class="quiz-progress">
       <div class="quiz-progress-label" id="quizProgressLabel">Крок 1 із 3</div>
-      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:33%"></div></div>
+      <div class="quiz-progress-dots" id="quizProgressDots" aria-label="Кроки квізу">
+        <span class="quiz-progress-dot active" aria-current="step"></span>
+        <span class="quiz-progress-dot"></span>
+        <span class="quiz-progress-dot"></span>
+      </div>
     </div>
     <!-- Step 1 -->
     <div class="quiz-step show" id="qs0">
@@ -572,7 +576,7 @@
             </span>
             <div class="order-step-info">
               <p data-i18n="oq_process3_title">Подарункове пакування</p>
-              <small data-i18n="oq_process3_desc">Крафт-папір, мотузка з льону і відправка по Україні</small>
+              <small data-i18n="oq_process3_desc">Крафт-папір, оригінальна упаковка і відправка по Україні</small>
             </div>
           </li>
         </ul>
@@ -585,7 +589,7 @@
         <button class="btn btn-primary" onclick="openOrderQuiz()" data-i18n="oq_cta">Замовити подарунок &#8594;</button>
       </div>
       <div class="reveal-right" style="border-radius:var(--r);overflow:hidden">
-        <img src="./assets/decupas-boutle.jpg" alt="Personal gift"/>
+        <img src="./assets/present.webp" alt="Personal gift"/>
       </div>
     </div>
   </div>

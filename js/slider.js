@@ -120,7 +120,7 @@
     clearInterval(timer);
     timer = setInterval(function(){
       go(index + 1);
-    }, 5000);
+    }, 6000);
   }
 
   if(prev) prev.addEventListener('click', function(){

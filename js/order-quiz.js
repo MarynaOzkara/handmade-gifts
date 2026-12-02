@@ -31,7 +31,10 @@ function _oqShowStep(){
 }
 function _oqDots(){
   var dots = document.querySelectorAll('#oqDots .oq-dot');
-  dots.forEach(function(d,i){ d.classList.toggle('oq-dot-a', i <= _oqStep); });
+  dots.forEach(function(d,i){
+    d.classList.toggle('oq-dot-a', i === _oqStep);
+    d.setAttribute('aria-current', i === _oqStep ? 'step' : 'false');
+  });
 }
 function _oqNav(){
   var bk = document.getElementById('oqBackBtn');
@@ -45,5 +48,8 @@ function oqSubmit(){
   var nav = document.getElementById('oqNav'); if(nav) nav.style.display='none';
   var ok = document.getElementById('oqs-ok'); if(ok) ok.classList.add('oq-show');
   var dots = document.querySelectorAll('#oqDots .oq-dot');
-  dots.forEach(function(d){ d.classList.add('oq-dot-a'); });
+  dots.forEach(function(d,i){
+    d.classList.toggle('oq-dot-a', i === 3);
+    d.setAttribute('aria-current', i === 3 ? 'step' : 'false');
+  });
 }
