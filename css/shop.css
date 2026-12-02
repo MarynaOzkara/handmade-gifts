@@ -367,6 +367,232 @@
 .oq-opt svg{flex-shrink:0;opacity:.55}
 @media(max-width:520px){.oq-opts{grid-template-columns:1fr}#orderQuizBox{margin:16px}}
 
+/* Reviews */
+/* ═══════════════════════════════════
+   СЕКЦІЯ ВІДГУКИ
+   Додати в base.css або окремий файл
+═══════════════════════════════════ */
+
+/* ── Секція ── */
+.reviews {
+  padding: 80px 0 100px;
+  background: var(--soft);
+}
+
+/* ── Заголовок ── */
+.reviews-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.reviews-head h2 {
+  margin-bottom: 10px;
+}
+
+
+/* ── Сітка ── */
+.reviews-grid {
+  display: flex;
+  gap: 24px;
+}
+
+.reviews-carousel {
+  position: relative;
+}
+
+.reviews-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reviews-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-grid {
+  width: 100%;
+  touch-action: pan-x;
+}
+
+.review-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.reviews-arrow {
+  position: absolute;
+  top: 40%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(222, 162, 187, 0.2);
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  transition: background .2s;
+}
+
+.reviews-arrow:hover {
+background:rgba(222, 162, 187, 0.4)
+}
+.reviews-arrow-icon{fill:var(--acc)}
+
+.reviews-arrow-prev {
+  left: -22px;
+}
+
+.reviews-arrow-next {
+  right: -22px;
+}
+
+.reviews-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.reviews-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line);
+  cursor: pointer;
+  transition: width .25s var(--ease), border-radius .25s var(--ease), background .25s var(--ease);
+}
+
+.reviews-dot.active {
+  width: 26px;
+  border-radius: 5px;
+  background: var(--acc);
+}
+
+/* ── Картка ── */
+.review-card {
+  background: var(--surface);
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+}
+
+
+/* ── Зірки ── */
+.review-stars {
+  display: flex;
+  gap: 3px;
+}
+
+.review-stars span {
+  color: var(--sun);
+  font-size: 20px;
+  line-height: 1;
+  /* виправляємо колір через filter бо --sun це hex */
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.08));
+}
+
+/* ── Текст ── */
+.review-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  font-style: italic;
+  flex: 1;
+  position: relative;
+  padding-left: 20px;
+}
+
+.review-text::before {
+  content: '\201C';
+  position: absolute;
+  left: 0;
+  top: -6px;
+  font-family: var(--ff-serif);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--acc-soft);
+}
+
+/* ── Підвал картки ── */
+.review-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--acc-soft);
+  color: var(--acc);
+  font-family: var(--ff-serif);
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink2);
+}
+
+.review-date {
+  font-size: 12px;
+  color: var(--mute);
+  display: block;
+  margin-top: 1px;
+}
+
+/* ══════════════════════
+   АДАПТИВ
+══════════════════════ */
+
+/* Планшет — 2 колонки */
+@media (max-width: 1024px) {
+  .review-card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+/* Мобільний — 1 колонка */
+@media (max-width: 640px) {
+  .reviews {
+    padding: 56px 0 72px;
+  }
+
+  .reviews-head {
+    margin-bottom: 32px;
+  }
+
+  .review-card {
+    flex-basis: 100%;
+    padding: 22px 20px;
+  }
+
+  .review-text {
+    font-size: 14px;
+  }
+}
+
 /* ── FAQ ── */
 .faq-section{padding:80px 0;background:var(--soft)}
 .faq-section h2{font-family:var(--ff-serif);font-size:clamp(28px,3.5vw,42px);font-weight:500;text-align:center;margin-bottom:40px}
