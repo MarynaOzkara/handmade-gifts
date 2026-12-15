@@ -168,6 +168,5 @@ const MOTTY_SETTINGS = {
   payment: [
     { id: 'cod',   name: 'Накладений платіж', desc: 'Оплата при отриманні',              icon: 'package' },
     { id: 'card',  name: 'Картка онлайн',     desc: 'Monobank / ПриватБанк',             icon: 'card' },
-    { id: 'photo', name: 'Після фото',         desc: 'Оплата після фото готового виробу', icon: 'camera' },
   ],
 };
