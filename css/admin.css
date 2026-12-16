@@ -231,3 +231,75 @@ tr:hover td { background: var(--soft); }
   .admin-form-full { grid-column: span 1; }
   .settings-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Фото товару: галерея до 5 шт. ── */
+.pm-dropzone {
+  padding: 14px; border: 2px dashed var(--line);
+  border-radius: var(--r-sm); background: var(--soft); transition: var(--transition);
+}
+.pm-dropzone.drag { border-color: var(--acc); background: var(--acc-soft); }
+.pm-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.pm-thumb {
+  position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+  background: var(--surface); border: 2px solid var(--line);
+}
+.pm-thumb.is-main { border-color: var(--acc); }
+.pm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pm-main-badge {
+  position: absolute; left: 6px; bottom: 6px; padding: 2px 8px;
+  border-radius: 50px; background: var(--acc); color: #fff; font-size: 11px; font-weight: 500;
+}
+.pm-btn {
+  position: absolute; width: 26px; height: 26px; border: none; border-radius: 50%;
+  background: rgba(255,255,255,.92); color: var(--ink); font-size: 15px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer;
+}
+.pm-del { top: 6px; right: 6px; }
+.pm-del:hover { background: var(--bad); color: #fff; }
+.pm-star { left: 6px; bottom: 6px; }
+.pm-star:hover { background: var(--acc); color: #fff; }
+.pm-add {
+  aspect-ratio: 1; border: 2px dashed var(--line); border-radius: 10px; background: var(--surface);
+  color: var(--acc); font-size: 12px; font-weight: 500; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.pm-add span { font-size: 26px; line-height: 1; }
+.pm-add:hover { border-color: var(--acc); background: var(--acc-soft); }
+.pm-hint { font-size: 12px; color: var(--mute); margin: 10px 0 0; }
+
+/* ── Нова категорія ── */
+.pm-newcat { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; }
+.pm-newcat input {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--line);
+  border-radius: var(--r-sm); font-size: 14px; background: var(--bg); outline: none;
+}
+
+/* ── Деталі замовлення ── */
+.order-link { color: inherit; text-decoration: none; }
+.order-link:hover { color: var(--acc); text-decoration: underline; }
+.td-actions { align-items: center; flex-wrap: wrap; }
+.od-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -8px 0 18px; font-size: 13px; color: var(--mute); }
+.od-top select { margin-left: auto; }
+.od-section { padding: 14px 0; border-top: 1px solid var(--line); }
+.od-section h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 0 0 10px; }
+.od-row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font-size: 14px; }
+.od-row span { color: var(--mute); flex-shrink: 0; }
+.od-row b { font-weight: 500; text-align: right; word-break: break-word; }
+.od-row a { color: var(--acc); }
+.od-comment { font-size: 14px; background: var(--soft); padding: 10px 12px; border-radius: var(--r-sm); margin: 0; white-space: pre-wrap; word-break: break-word; }
+.od-items { width: 100%; border-collapse: collapse; font-size: 13px; }
+.od-items th { text-align: left; font-weight: 500; color: var(--mute); padding: 6px 0; border-bottom: 1px solid var(--line); background: none; }
+.od-items td { padding: 8px 0; border-bottom: 1px solid var(--line); background: none !important; }
+.od-totals { margin-top: 10px; }
+.od-total { font-size: 16px; padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--line); }
+.od-total span { color: var(--ink); }
+.od-total b { font-weight: 600; }
+
+@media (max-width: 600px) {
+  .pm-newcat { grid-template-columns: 1fr; }
+  .pm-gallery { grid-template-columns: repeat(3, 1fr); }
+  .od-row { flex-direction: column; gap: 0; }
+  .od-row b { text-align: left; }
+  .od-top select { margin-left: 0; }
+}

@@ -179,9 +179,9 @@
           </div>
           <div class="settings-card">
             <h4>Дані</h4>
-            <p style="font-size:13px;color:var(--mute);margin-bottom:16px">Замовлення та налаштування зберігаються в localStorage браузера.</p>
+            <p style="font-size:13px;color:var(--mute);margin-bottom:16px">Замовлення зберігаються в базі Supabase. Видалення незворотне.</p>
             <button class="btn btn-outline btn-sm" onclick="exportOrders()">📥 Експорт замовлень CSV</button>
-            <button class="btn btn-outline btn-sm" style="margin-top:8px;color:var(--bad);border-color:var(--bad)" onclick="clearOrders()">🗑 Очистити замовлення</button>
+            <button class="btn btn-outline btn-sm" style="margin-top:8px;color:var(--bad);border-color:var(--bad)" onclick="Admin.deleteAllOrders()">🗑 Видалити всі замовлення</button>
           </div>
         </div>
         <div style="margin-top:24px">
@@ -193,6 +193,19 @@
   </div>
 </div>
 
+<!-- Order Details Modal -->
+<div class="admin-modal-overlay" id="orderModal" onclick="if(event.target===this)Admin.closeOrder()">
+  <div class="admin-modal" style="max-width:640px">
+    <button class="admin-modal-close" onclick="Admin.closeOrder()">×</button>
+    <h3 id="orderModalTitle">Замовлення</h3>
+    <div id="orderModalBody"></div>
+    <div class="admin-modal-footer" style="justify-content:space-between">
+      <button class="td-action del" onclick="Admin.deleteOrder()">🗑 Видалити замовлення</button>
+      <button class="btn btn-primary" onclick="Admin.closeOrder()">Закрити</button>
+    </div>
+  </div>
+</div>
+
 <!-- Product Modal -->
 <div class="admin-modal-overlay" id="productModal">
   <div class="admin-modal" style="max-width:700px">
@@ -200,17 +213,16 @@
     <h3 id="productModalTitle">Новий товар</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
 
-      <!-- Фото -->
+      <!-- Фото (до 5) -->
       <div style="grid-column:span 2">
-        <label style="font-size:12px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px">Фото товару (JPEG / PNG)</label>
-        <div style="display:flex;align-items:center;gap:14px;padding:14px;border:2px dashed var(--line);border-radius:var(--r-sm);background:var(--soft);cursor:pointer;transition:.2s" onclick="document.getElementById('pmImgFile').click()" id="pmDropZone">
-          <img id="pmImgPreview" src="" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;display:none">
-          <div>
-            <p style="font-size:14px;font-weight:500;color:var(--acc);margin:0">Оберіть файл або перетягніть сюди</p>
-            <p style="font-size:12px;color:var(--mute);margin:4px 0 0">JPG, PNG до 5 MB</p>
-          </div>
+        <label style="font-size:12px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;margin-bottom:8px">
+          <span>Фото товару (JPG / PNG / WebP, до 5 шт.)</span><span id="pmImgCount">0 / 5</span>
+        </label>
+        <div id="pmDropZone" class="pm-dropzone" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="Admin.dropImages(event)">
+          <div id="pmGallery" class="pm-gallery"></div>
+          <p class="pm-hint">Перетягніть фото сюди або натисніть «Додати фото». Перше фото — головне, його видно в каталозі. До 5 MB кожне.</p>
         </div>
-        <input type="file" id="pmImgFile" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="Admin.previewImg(this)">
+        <input type="file" id="pmImgFile" accept="image/jpeg,image/png,image/webp" multiple style="display:none" onchange="Admin.addImages(this)">
       </div>
 
       <!-- UA fields -->
@@ -229,14 +241,13 @@
       </div>
       <div>
         <label style="font-size:12px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px">Категорія</label>
-        <select id="pmCat" style="width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);font-size:14px;background:var(--bg);outline:none">
-          <option value="decor">Декор для дому</option>
-          <option value="jewelry">Прикраси</option>
-          <option value="figures">Фігурки</option>
-          <option value="holidays">До свят</option>
-          <option value="print3d">3D-друк</option>
-          <option value="personal">Персональний подарунок</option>
-        </select>
+        <select id="pmCat" onchange="Admin.onCatChange(this)" style="width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);font-size:14px;background:var(--bg);outline:none"></select>
+      </div>
+
+      <div id="pmNewCat" class="pm-newcat" style="display:none;grid-column:span 2">
+        <input id="pmNewCatName" type="text" placeholder="Назва нової категорії (UA) *">
+        <input id="pmNewCatNameEn" type="text" placeholder="Name (EN), необов'язково">
+        <button type="button" id="pmNewCatBtn" class="btn btn-primary btn-sm" onclick="Admin.createCategory()">Створити</button>
       </div>
 
       <div>
@@ -361,24 +372,6 @@ function exportOrders() {
   showToast('Експорт завантажено ✓');
 }
 
-Admin.previewImg = function(input){
-  if(!input.files||!input.files[0]) return;
-  const file = input.files[0];
-  if(file.size > 5*1024*1024){ showToast('Файл завеликий (макс 5 MB)'); return; }
-  const reader = new FileReader();
-  reader.onload = function(e){
-    const prev = document.getElementById('pmImgPreview');
-    if(prev){ prev.src=e.target.result; prev.style.display='block'; }
-  };
-  reader.readAsDataURL(file);
-};
-
-function clearOrders() {
-  if (!confirm('Видалити всі замовлення? Цю дію не можна скасувати.')) return;
-  localStorage.removeItem('motty_orders');
-  Admin.renderDashboard();
-  showToast('Замовлення очищено');
-}
 </script>
 </body>
 </html>

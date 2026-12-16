@@ -24,7 +24,7 @@ const Catalog = (() => {
     const catKeyMap={all:'cat_all',decor:'cat_decor',jewelry:'cat_jewelry',figures:'cat_figures',holidays:'cat_holidays',print3d:'cat_print3d',personal:'cat_personal'};
     wrap.innerHTML = MOTTY_CATEGORIES.map(c => {
       const ALL2=_allProds(); const count = c.id==='all' ? ALL2.length : ALL2.filter(p=>p.cat===c.id).length;
-      const label = (typeof t==='function' && catKeyMap[c.id]) ? t(catKeyMap[c.id]) : c.name;
+      const label = (typeof t==='function' && catKeyMap[c.id]) ? t(catKeyMap[c.id]) : ((typeof currentLang!=='undefined'&&currentLang==='en'&&c.name_en)?c.name_en:c.name);
       return `<div class="cat-filter-item ${c.id===currentCat?'active':''}" onclick="Catalog.setCat('${c.id}')">
         <span>${label}</span><span>${count}</span>
       </div>`;
