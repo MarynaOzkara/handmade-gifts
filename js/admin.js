@@ -202,6 +202,7 @@ const Admin = (() => {
     document.getElementById('pmShortEn').value=p?.short_en||'';
     document.getElementById('pmDesc').value=p?.desc||'';
     document.getElementById('pmDescEn').value=p?.desc_en||'';
+    document.getElementById('pmSpecs').value=String(p?.specs||'').replace(/\\n/g,'\n');
     document.getElementById('pmBadge').value=p?.badge||'';
     document.getElementById('pmStock').value=p?.stock||'in';
     _fillCats(p?.cat||'decor');
@@ -222,6 +223,7 @@ const Admin = (() => {
       price:+document.getElementById('pmPrice').value||0, old:+document.getElementById('pmOld').value||0,
       short:document.getElementById('pmShort').value.trim(), short_en:document.getElementById('pmShortEn').value.trim(),
       desc:document.getElementById('pmDesc').value.trim(), desc_en:document.getElementById('pmDescEn').value.trim(),
+      specs:document.getElementById('pmSpecs').value.trim(),
       badge:document.getElementById('pmBadge').value, stock:document.getElementById('pmStock').value,
       cat:document.getElementById('pmCat').value, options:document.getElementById('pmOptions').value.split(',').map(x=>x.trim()).filter(Boolean),
       images:old?.images||[], reviews:old?.reviews||0, rating:old?.rating||5, left:old?.left||0, addedAt:old?.addedAt||Date.now()

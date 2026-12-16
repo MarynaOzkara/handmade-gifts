@@ -1,3 +1,4 @@
+
 'use strict';
 const Catalog = (() => {
   let currentCat='all', currentSort='pop', filterInStock=false, filterSale=false;
@@ -156,12 +157,10 @@ const Catalog = (() => {
     _set('modalCat',catName(p.cat));
     _set('modalTitle', currentLang==='en'?(p.title_en||(t(p.id+'_title')!==p.id+'_title'?t(p.id+'_title'):p.title)):p.title);
     _set('modalDesc', currentLang==='en'?(p.desc_en||(t(p.id+'_desc')!==p.id+'_desc'?t(p.id+'_desc'):p.desc)):p.desc);
-    _set('modalSpecs',p.specs.replace(/\\n/g,'<br>'),'html');
+    _set('modalSpecs',String(p.specs||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\n|\r?\n/g,'<br>'),'html');
     _set('modalPrice',fmt(p.price));
     _set('modalOld',p.old?fmt(p.old):'');
     _set('modalDiscount',disc?`-${disc}%`:'');
-    const stars=Math.round(p.rating); _set('modalStars','★'.repeat(stars)+'☆'.repeat(5-stars));
-    _set('modalReviews',`${p.reviews} відгук${p.reviews===1?'':p.reviews<5?'и':'ів'}`);
     const th=document.getElementById('modalThumbs');
     if(th) th.innerHTML=p.images.map((s,i)=>`<div class="modal-thumb ${i===0?'active':''}" onclick="Catalog.setThumb(this,'${s}')"><img src="${s}" alt=""></div>`).join('');
     const ow=document.getElementById('modalOptions');
