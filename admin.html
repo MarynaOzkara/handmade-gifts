@@ -200,7 +200,12 @@
     <h3 id="orderModalTitle">Замовлення</h3>
     <div id="orderModalBody"></div>
     <div class="admin-modal-footer" style="justify-content:space-between">
-      <button class="td-action del" onclick="Admin.deleteOrder()">🗑 Видалити замовлення</button>
+      <button class="td-action del" onclick="Admin.deleteOrder()">
+        <svg width="16" height="16" class="icon-delete">
+              <use href="./assets/symbol-defs.svg#icon-trash">
+          </use>
+        </svg> Видалити замовлення
+      </button>
       <button class="btn btn-primary" onclick="Admin.closeOrder()">Закрити</button>
     </div>
   </div>

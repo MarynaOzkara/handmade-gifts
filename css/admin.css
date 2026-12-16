@@ -106,6 +106,7 @@ tr:hover td { background: var(--soft); }
 }
 .td-actions { display: flex; gap: 6px; }
 .td-action {
+  display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 12px; border-radius: var(--r-sm); font-size: 12px;
   font-weight: 500; border: 1.5px solid var(--line);
   background: none; transition: var(--transition);
@@ -150,6 +151,9 @@ tr:hover td { background: var(--soft); }
   display: flex; justify-content: flex-end; gap: 10px;
   margin-top: 24px; padding-top: 20px;
   border-top: 1px solid var(--line);
+}
+.icon-delete{
+  fill: var(--bad)
 }
 
 /* ── Login ── */

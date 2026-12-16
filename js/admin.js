@@ -86,7 +86,11 @@ const Admin = (() => {
         <td><div class="td-actions">
           <button class="td-action" data-id="${esc(o.id)}" onclick="Admin.openOrder(this.dataset.id)">Деталі</button>
           ${_statusSelect(o)}
-          <button class="td-action del" data-id="${esc(o.id)}" onclick="Admin.deleteOrder(this.dataset.id)" title="Видалити замовлення">🗑</button>
+          <button class="td-action del" data-id="${esc(o.id)}" onclick="Admin.deleteOrder(this.dataset.id)" title="Видалити замовлення">
+            <svg width="16" height="16" class="icon-delete">
+              <use href="./assets/symbol-defs.svg#icon-trash">
+            </use>
+          </button>
         </div></td>
       </tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--mute);padding:24px">Замовлень не знайдено</td></tr>';
   }
