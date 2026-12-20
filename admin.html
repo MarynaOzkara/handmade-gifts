@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Адмінка — Motty Handmade</title>
 <link rel="stylesheet" href="css/base.css">
@@ -200,12 +201,7 @@
     <h3 id="orderModalTitle">Замовлення</h3>
     <div id="orderModalBody"></div>
     <div class="admin-modal-footer" style="justify-content:space-between">
-      <button class="td-action del" onclick="Admin.deleteOrder()">
-        <svg width="16" height="16" class="icon-delete">
-              <use href="./assets/symbol-defs.svg#icon-trash">
-          </use>
-        </svg> Видалити замовлення
-      </button>
+      <button class="td-action del" onclick="Admin.deleteOrder()">🗑 Видалити замовлення</button>
       <button class="btn btn-primary" onclick="Admin.closeOrder()">Закрити</button>
     </div>
   </div>

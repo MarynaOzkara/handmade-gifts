@@ -1,0 +1,14 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/product/:slug", "destination": "/api/product?slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/dekor", "destination": "/api/category?page=dekor" },
+    { "source": "/prykrasy", "destination": "/api/category?page=prykrasy" },
+    { "source": "/figurky", "destination": "/api/category?page=figurky" },
+    { "source": "/podarunky-do-sviat", "destination": "/api/category?page=podarunky-do-sviat" },
+    { "source": "/3d-druk", "destination": "/api/category?page=3d-druk" },
+    { "source": "/podarunok-na-zamovlennia", "destination": "/api/category?page=podarunok-na-zamovlennia" },
+    { "source": "/catalog/:id", "destination": "/api/category?custom=:id" }
+  ]
+}

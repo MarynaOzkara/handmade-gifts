@@ -3,7 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Motty Handmade — Авторські подарунки</title>
+<base href="/">
+<title>Подарунки ручної роботи — купити в Україні | Motty Handmade</title>
+<meta name="description" content="Авторські подарунки ручної роботи: кулони з епоксидної смоли, фігурки з полімерної глини, декор. Доставка Новою Поштою по Україні. Замовте подарунок з душею!">
+<link rel="canonical" href="https://motty-handmade.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Motty Handmade">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Подарунки ручної роботи — купити в Україні | Motty Handmade">
+<meta property="og:description" content="Авторські подарунки ручної роботи: кулони з епоксидної смоли, фігурки з полімерної глини, декор. Доставка Новою Поштою по Україні.">
+<meta property="og:url" content="https://motty-handmade.com/">
+<meta property="og:image" content="https://motty-handmade.com/assets/slider/gift1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://motty-handmade.com/#org", "name": "Motty Handmade", "url": "https://motty-handmade.com/", "logo": "https://motty-handmade.com/assets/logo.svg", "telephone": "+380951535325", "email": "info@motty-handmade.com", "address": {"@type": "PostalAddress", "addressLocality": "Київ", "addressCountry": "UA"}, "sameAs": ["https://instagram.com/Motty_handmade", "https://t.me/Motty-Handmade"]}, {"@type": "WebSite", "@id": "https://motty-handmade.com/#site", "url": "https://motty-handmade.com/", "name": "Motty Handmade", "inLanguage": "uk", "publisher": {"@id": "https://motty-handmade.com/#org"}}]}</script>
 <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/shop.css">
@@ -446,8 +459,12 @@
         <button class="btn-icon" id="modalWishBtn" title="Вибране">
           <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
+        <button class="btn-icon" id="modalShareBtn" title="Поділитися" onclick="Catalog.shareProduct()">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        </button>
         <button class="btn btn-outline" onclick="Catalog.closeModal()" data-i18n="close">Закрити</button>
       </div>
+      <a id="modalPageLink" href="#" style="display:inline-block;margin-top:14px;font-size:13px;color:var(--acc);text-decoration:underline">Відкрити сторінку товару</a>
     </div>
     <button class="modal-close" onclick="Catalog.closeModal()">
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -521,7 +538,7 @@
       <!-- Master 3: Jewelry -->
       <div class="masters-card">
         <div class="masters-img">
-          <img src="./assets/ganesha.jpg"/>
+          <img src="./assets/ganesha.jpg" alt="Золота фігурка Ганеші ручної роботи" loading="lazy"/>
         </div>
         <div class="masters-info">
           <h3 data-i18n="about_master3_name">Жанна</h3>
@@ -816,18 +833,18 @@
           <a href="https://instagram.com/Motty_handmade" class="social-link" target="_blank" rel="noopener">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
-          <!-- <a href="mailto:info@motty-handmade.com.ua" class="social-link">
+          <a href="mailto:info@motty-handmade.com.ua" class="social-link">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </a> -->
+          </a>
         </div>
       </div>
       <div class="footer-col">
         <h5 data-i18n="footer_catalog">Каталог</h5>
-        <a href="#" onclick="Catalog.setCat('decor');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_decor">Декор для дому</a>
-        <a href="#" onclick="Catalog.setCat('jewelry');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_jewelry">Прикраси</a>
-        <a href="#" onclick="Catalog.setCat('figures');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_figures">Фігурки</a>
-        <a href="#" onclick="Catalog.setCat('holidays');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_holidays">До свят</a>
-        <a href="#" onclick="Catalog.setCat('print3d');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_print3d">3D-друк</a>
+        <a href="/dekor" onclick="Catalog.setCat('decor');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_decor">Декор для дому</a>
+        <a href="/prykrasy" onclick="Catalog.setCat('jewelry');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_jewelry">Прикраси</a>
+        <a href="/figurky" onclick="Catalog.setCat('figures');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_figures">Фігурки</a>
+        <a href="/podarunky-do-sviat" onclick="Catalog.setCat('holidays');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_holidays">До свят</a>
+        <a href="/3d-druk" onclick="Catalog.setCat('print3d');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return false" data-i18n="cat_print3d">3D-друк</a>
       </div>
       <div class="footer-col">
         <h5 data-i18n="footer_info">Інформація</h5>
@@ -842,7 +859,7 @@
         <a href="tel:+380951535325">+380 95 153 53 25</a>
         <a href="https://t.me/Motty-Handmade" target="_blank">@Motty-Handmade</a>
         <a href="https://instagram.com/Motty_handmade" target="_blank">@Motty_handmade</a>
-        <!-- <a href="mailto:info@motty-handmade.com">info@motty-handmade.com</a> -->
+        <a href="mailto:info@motty-handmade.com">info@motty-handmade.com</a>
         <a data-i18n="footer_address">м. Київ · щодня 9:00–20:00</a>
       </div>
     </div>

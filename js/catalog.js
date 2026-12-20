@@ -1,4 +1,3 @@
-
 'use strict';
 const Catalog = (() => {
   let currentCat='all', currentSort='pop', filterInStock=false, filterSale=false;
@@ -149,7 +148,14 @@ const Catalog = (() => {
     ov.addEventListener('click',e=>{ if(e.target===ov) closeModal(); });
     document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
   }
-  function openModal(id){
+  // ── Адреса товару (має збігатися з lib/seo.js на сервері) ──
+  const _TR={а:'a',б:'b',в:'v',г:'h',ґ:'g',д:'d',е:'e',є:'ye',ж:'zh',з:'z',и:'y',і:'i',ї:'yi',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ь:'',ю:'yu',я:'ya',ы:'y',э:'e',ъ:''};
+  const _slugify=t=>String(t||'').toLowerCase().split('').map(c=>_TR[c]!==undefined?_TR[c]:c).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50).replace(/-+$/,'');
+  const _idSlug=id=>String(id).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  const _productPath=p=>'/product/'+(_slugify(p.title)?_slugify(p.title)+'-':'')+_idSlug(p.id);
+  let _modalPushed=false;
+
+  function openModal(id,fromHistory){
     const p=_allProds().find(p=>p.id===id); if(!p) return;
     currentModal=p;
     const disc=p.old>0?Math.round((1-p.price/p.old)*100):0;
@@ -185,8 +191,22 @@ const Catalog = (() => {
       wo.innerHTML=`<svg width="17" height="17" fill="${w?'var(--acc)':'none'}" stroke="var(--acc)" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
       wo.onclick=()=>{ Store.toggleWish(id); const w2=Store.isWished(id); wo.querySelector('svg').setAttribute('fill',w2?'var(--acc)':'none'); showToast(w2?t('add_to_wish'):t('remove_wish')); updateWishBadge(); };
     }
+    const pl=document.getElementById('modalPageLink'); if(pl) pl.href=_productPath(p);
     document.getElementById('modalOverlay').classList.add('open');
     document.body.style.overflow='hidden';
+    if(!fromHistory){
+      try{
+        if(_modalPushed) history.replaceState({pid:id},'',_productPath(p));
+        else { history.pushState({pid:id},'',_productPath(p)); _modalPushed=true; }
+      }catch(e){}
+    }
+  }
+  function shareProduct(){
+    if(!currentModal) return;
+    const url=location.origin+_productPath(currentModal), title=currentModal.title;
+    if(navigator.share){ navigator.share({title:title,url:url}).catch(()=>{}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>showToast('Посилання скопійовано'),()=>showToast(url)); }
+    else showToast(url);
   }
   function setThumb(el,src){
     document.getElementById('modalImg').src=src;
@@ -198,7 +218,16 @@ const Catalog = (() => {
     const sel=document.getElementById('modalOptSel'), option=sel?sel.value:'';
     Store.addToCart(currentModal.id, option); closeModal(); openCartDrawer();
   }
-  function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow=''; currentModal=null; }
+  function _hideModal(){ document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow=''; currentModal=null; }
+  function closeModal(){
+    if(_modalPushed){ _modalPushed=false; try{ history.back(); return; }catch(e){} }
+    _hideModal();
+  }
+  window.addEventListener('popstate',function(e){
+    const ov=document.getElementById('modalOverlay');
+    if(e.state&&e.state.pid){ _modalPushed=true; openModal(e.state.pid,true); }
+    else if(ov&&ov.classList.contains('open')){ _modalPushed=false; _hideModal(); }
+  });
 
   // ── Cart Drawer ──
   function initCart(){
@@ -328,7 +357,7 @@ const Catalog = (() => {
   function rerenderText(){ renderSidebar(); renderProducts(); renderCartDrawer(); renderWishDrawer(); updateCartBadge(); updateWishBadge(); }
 
   return { init, setCat, setSort, setInStock, setSale, setPriceMin, setPriceMax, resetFilters,
-    renderProducts, openModal, closeModal, setThumb, addFromModal, quickAdd, toggleWish,
+    renderProducts, openModal, closeModal, shareProduct, setThumb, addFromModal, quickAdd, toggleWish,
     openCartDrawer, closeCartDrawer, renderCartDrawer, changeQty, removeCartItem,
     openWishDrawer, closeWishDrawer, renderWishDrawer,
     updateCartBadge, updateWishBadge, openMobileFilter, closeMobileFilter, rerenderText };
