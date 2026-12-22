@@ -68,6 +68,14 @@ function showToast(msg,dur=2500){
 }
 function fmt(n){ return Number(n).toLocaleString('uk-UA')+' ₴'; }
 function catName(id){ const keys={all:'cat_all',decor:'cat_decor',jewelry:'cat_jewelry',figures:'cat_figures',holidays:'cat_holidays',print3d:'cat_print3d',personal:'cat_personal'}; const c=MOTTY_CATEGORIES.find(c=>c.id===id); return keys[id]&&typeof t==='function'?t(keys[id]):(c?((typeof currentLang!=='undefined'&&currentLang==='en'&&c.name_en)?c.name_en:c.name):id); }
+// Підпис варіанта товару мовою інтерфейсу (значення в кошику лишається українським)
+function optionLabel(p,opt){
+  if(!opt) return '';
+  if(typeof currentLang!=='undefined'&&currentLang==='en'&&p&&Array.isArray(p.options)&&Array.isArray(p.options_en)){
+    const i=p.options.indexOf(opt); if(i>=0&&p.options_en[i]) return p.options_en[i];
+  }
+  return opt;
+}
 function badgeHtml(p){
   if(!p.badge&&!p.old) return '';
   let b='';

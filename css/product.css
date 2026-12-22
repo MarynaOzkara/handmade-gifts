@@ -66,3 +66,25 @@
   .pp-specs li { flex-direction: column; gap: 2px; }
   .pp-specs b { text-align: left; }
 }
+
+/* ── Мова (блоки, що показуються лише для однієї мови) ── */
+html[lang="en"] [data-only="ua"] { display: none !important; }
+html:not([lang="en"]) [data-only="en"] { display: none !important; }
+
+/* ── Шапка на сторінках без бургер-меню: мова завжди видима ── */
+.nav-actions .lang-switcher { display: flex !important; }
+@media (max-width: 480px) {
+  .nav-actions { gap: 4px; }
+  .lang-btn { padding: 5px 7px; }
+}
+
+/* ── Бейджі та серце ── */
+.pp-main { position: relative; }
+.card-img-link { display: block; width: 100%; height: 100%; }
+.card-body-link { display: block; color: inherit; }
+.card-body-link:hover .card-title { color: var(--acc); }
+.card-wish { cursor: pointer; }
+.pp-wish { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.pp-wish svg { flex-shrink: 0; transition: .2s; }
+.pp-wish.active { border-color: var(--acc); background: var(--acc-soft); }
+.pp-wish.active svg { fill: var(--acc); }

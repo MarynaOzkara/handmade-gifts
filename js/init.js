@@ -12,10 +12,17 @@ document.addEventListener('DOMContentLoaded', async function(){
   document.querySelectorAll('.lang-btn').forEach(function(b){
     b.classList.toggle('active', b.dataset.lang === savedLang);
   });
+  document.documentElement.lang = savedLang === 'en' ? 'en' : 'uk';
+  try { document.title = t('page_title'); } catch(e){}
 
   // Init catalog (renders products, sidebar, etc.)
   Catalog.init();
 
   // Render FAQ after catalog init
   renderFaq();
+
+  // Перехід з іншої сторінки по іконці «Вибране»
+  if (/[?&]wishlist=1/.test(location.search)) {
+    try { Catalog.openWishDrawer(); history.replaceState(null, '', '/'); } catch(e){}
+  }
 });

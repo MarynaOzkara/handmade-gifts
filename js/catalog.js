@@ -154,6 +154,7 @@ const Catalog = (() => {
   const _idSlug=id=>String(id).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   const _productPath=p=>'/product/'+(_slugify(p.title)?_slugify(p.title)+'-':'')+_idSlug(p.id);
   let _modalPushed=false;
+  const _attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
   function openModal(id,fromHistory){
     const p=_allProds().find(p=>p.id===id); if(!p) return;
@@ -163,7 +164,7 @@ const Catalog = (() => {
     _set('modalCat',catName(p.cat));
     _set('modalTitle', currentLang==='en'?(p.title_en||(t(p.id+'_title')!==p.id+'_title'?t(p.id+'_title'):p.title)):p.title);
     _set('modalDesc', currentLang==='en'?(p.desc_en||(t(p.id+'_desc')!==p.id+'_desc'?t(p.id+'_desc'):p.desc)):p.desc);
-    _set('modalSpecs',String(p.specs||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\n|\r?\n/g,'<br>'),'html');
+    _set('modalSpecs',String((currentLang==='en'&&p.specs_en)?p.specs_en:(p.specs||'')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\n|\r?\n/g,'<br>'),'html');
     _set('modalPrice',fmt(p.price));
     _set('modalOld',p.old?fmt(p.old):'');
     _set('modalDiscount',disc?`-${disc}%`:'');
@@ -172,14 +173,14 @@ const Catalog = (() => {
     const ow=document.getElementById('modalOptions');
     if(ow){
       ow.innerHTML = p.options&&p.options.length
-        ? `<label>${currentLang==='en'?'Choose variant':'Оберіть варіант'}</label><select id="modalOptSel">${p.options.map(o=>`<option value="${o}">${o}</option>`).join('')}</select>`
+        ? `<label>${currentLang==='en'?'Choose variant':'Оберіть варіант'}</label><select id="modalOptSel">${p.options.map(o=>`<option value="${_attr(o)}">${_attr(optionLabel(p,o))}</option>`).join('')}</select>`
         : '';
     }
     const ab=document.getElementById('modalAddBtn');
     if(ab){
       if(p.stock==='order'){
         ab.textContent=currentLang==='en'?'Custom order':'Замовити індивідуально';
-        ab.onclick=()=>{ closeModal(); document.getElementById('motty-quiz')?.scrollIntoView({behavior:'smooth'}); };
+        ab.onclick=()=>{ closeModal(); document.getElementById('order-quiz')?.scrollIntoView({behavior:'smooth'}); };
       } else {
         ab.textContent=t('add_to_cart');
         ab.onclick=addFromModal;
@@ -205,7 +206,7 @@ const Catalog = (() => {
     if(!currentModal) return;
     const url=location.origin+_productPath(currentModal), title=currentModal.title;
     if(navigator.share){ navigator.share({title:title,url:url}).catch(()=>{}); }
-    else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>showToast('Посилання скопійовано'),()=>showToast(url)); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>showToast(t('pp_link_copied')),()=>showToast(url)); }
     else showToast(url);
   }
   function setThumb(el,src){

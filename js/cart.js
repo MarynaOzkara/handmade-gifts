@@ -51,7 +51,7 @@ const CartPage = (() => {
       <div class="summary-item">
         <img class="summary-item-img" src="${i.product.images[0]}" alt="${productTitle(i.product)}">
         <div class="summary-item-info">
-          <h5>${productTitle(i.product)}${i.option ? " &mdash; " + i.option : ""}</h5>
+          <h5>${productTitle(i.product)}${i.option ? " &mdash; " + optionLabel(i.product, i.option) : ""}</h5>
           <p>${i.qty} ${unitLabel()} &times; ${fmt(i.product.price)}</p>
         </div>
         <span class="summary-item-price">${fmt(i.product.price * i.qty)}</span>
@@ -69,7 +69,7 @@ const CartPage = (() => {
       <div class="cart-item">
         <img class="cart-item-img" src="${i.product.images[0]}" alt="${productTitle(i.product)}">
         <div class="cart-item-info">
-          <h5>${productTitle(i.product)}${i.option ? " &mdash; " + i.option : ""}</h5>
+          <h5>${productTitle(i.product)}${i.option ? " &mdash; " + optionLabel(i.product, i.option) : ""}</h5>
           <p>${fmt(i.product.price)} / ${unitLabel()}</p>
           <div class="cart-item-qty">
             <button class="qty-btn" onclick="CartPage.changeQty('${i.key}',-1)" aria-label="Decrease quantity">&minus;</button>

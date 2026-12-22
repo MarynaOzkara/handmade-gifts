@@ -4,9 +4,9 @@ const MottyDB = (() => {
   const URL = 'https://vabcrkeaboessvcqsexp.supabase.co';
   const KEY = 'sb_publishable_xxMv73seH3m6lP2dkPQPIg_DZZqOASj';
   const client = window.supabase.createClient(URL, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-  let products = [], orders = [];
-  const toDb = p => ({ id:p.id, sku:p.sku||'', title:p.title, title_en:p.title_en||'', category:p.cat||p.category||'decor', price:Number(p.price)||0, old_price:Number(p.old||p.old_price)||0, badge:p.badge||'', stock:p.stock||'in', stock_count:Number(p.left||p.stock_count)||0, rating:Number(p.rating)||5, reviews:Number(p.reviews)||0, short_description:p.short||p.short_description||'', short_description_en:p.short_en||p.short_description_en||'', description:p.desc||p.description||'', description_en:p.desc_en||p.description_en||'', specifications:p.specs||p.specifications||'', options:p.options||[], images:p.images||[], added_at:p.addedAt||p.added_at||Date.now() });
-  const fromDb = p => ({ id:p.id, sku:p.sku, title:p.title, title_en:p.title_en, cat:p.category, price:Number(p.price), old:Number(p.old_price)||0, badge:p.badge, stock:p.stock, left:Number(p.stock_count)||0, rating:Number(p.rating)||5, reviews:Number(p.reviews)||0, short:p.short_description||'', short_en:p.short_description_en||'', desc:p.description||'', desc_en:p.description_en||'', specs:p.specifications||'', options:p.options||[], images:p.images||[], addedAt:p.added_at });
+  let products = [], orders = [], enColumnsMissing = false;
+  const toDb = p => ({ id:p.id, sku:p.sku||'', title:p.title, title_en:p.title_en||'', category:p.cat||p.category||'decor', price:Number(p.price)||0, old_price:Number(p.old||p.old_price)||0, badge:p.badge||'', stock:p.stock||'in', stock_count:Number(p.left||p.stock_count)||0, rating:Number(p.rating)||5, reviews:Number(p.reviews)||0, short_description:p.short||p.short_description||'', short_description_en:p.short_en||p.short_description_en||'', description:p.desc||p.description||'', description_en:p.desc_en||p.description_en||'', specifications:p.specs||p.specifications||'', specifications_en:p.specs_en||p.specifications_en||'', options:p.options||[], options_en:p.options_en||[], images:p.images||[], added_at:p.addedAt||p.added_at||Date.now() });
+  const fromDb = p => ({ id:p.id, sku:p.sku, title:p.title, title_en:p.title_en, cat:p.category, price:Number(p.price), old:Number(p.old_price)||0, badge:p.badge, stock:p.stock, left:Number(p.stock_count)||0, rating:Number(p.rating)||5, reviews:Number(p.reviews)||0, short:p.short_description||'', short_en:p.short_description_en||'', desc:p.description||'', desc_en:p.description_en||'', specs:p.specifications||'', specs_en:p.specifications_en||'', options:p.options||[], options_en:p.options_en||[], images:p.images||[], addedAt:p.added_at });
   async function uploadImage(fileOrData, productId) {
     if (!fileOrData) return '';
     let blob, ext='jpg';
@@ -50,7 +50,14 @@ const MottyDB = (() => {
       images=p.images||[];
       if(imageItems) images=[await uploadImage(imageItems,p.id)];
     }
-    const {data,error}=await client.from('products').upsert(toDb({...p,images}),{onConflict:'id'}).select().single();
+    const row=toDb({...p,images});
+    let {data,error}=await client.from('products').upsert(row,{onConflict:'id'}).select().single();
+    // Якщо SQL для англійських полів ще не виконано — зберігаємо решту, щоб адмінка не ламалась
+    if(error && (error.code==='PGRST204' || /specifications_en|options_en/.test(error.message||''))){
+      const {specifications_en,options_en,...legacy}=row;
+      ({data,error}=await client.from('products').upsert(legacy,{onConflict:'id'}).select().single());
+      if(!error) enColumnsMissing=true;
+    }
     if(error) throw error;
     if(prev) _removeImages((prev.images||[]).filter(u=>!images.includes(u)));
     await loadProducts(); return fromDb(data);
@@ -127,5 +134,5 @@ const MottyDB = (() => {
   }
   async function init(){ try { await loadProducts(); } catch(e) { console.warn('Supabase products unavailable; showing local catalog',e.message); } await loadCategories(); }
   async function seed(){ await seedIfEmpty(); await loadProducts(); await loadCategories(); }
-  return {client,init,seed,loadProducts,products:()=>products,saveProduct,deleteProduct,signIn,restoreSession,signOut,loadOrders,orders:()=>orders,createOrder,updateOrder,deleteOrder,deleteAllOrders,loadCategories,createCategory};
+  return {client,init,seed,loadProducts,products:()=>products,saveProduct,deleteProduct,signIn,restoreSession,signOut,loadOrders,orders:()=>orders,enColumnsMissing:()=>enColumnsMissing,createOrder,updateOrder,deleteOrder,deleteAllOrders,loadCategories,createCategory};
 })();

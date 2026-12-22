@@ -14,19 +14,19 @@ module.exports = async (req, res) => {
 
   const items = products.filter(p => p.cat === cat.id);
   const url = S.SITE + cat.path;
-  const cards = items.map(p => S.card(p, cat.name)).join('');
+  const cards = items.map(p => S.card(p, cat)).join('');
   const others = cats.filter(c => c.id !== cat.id && products.some(p => p.cat === c.id))
-    .map(c => `<a class="pp-chip" href="${S.esc(c.path)}">${S.esc(c.name)}</a>`).join('');
+    .map(c => `<a class="pp-chip" href="${S.esc(c.path)}"${S.catAttr(c)}>${S.esc(c.name)}</a>`).join('');
 
   const body = `<main class="pp"><div class="wrap">
-  <nav class="pp-crumbs" aria-label="Навігація"><a href="/">Головна</a><span>›</span><span>${S.esc(cat.name)}</span></nav>
+  <nav class="pp-crumbs" aria-label="Навігація"><a href="/" data-i18n="pp_home">Головна</a><span>›</span><span${S.catAttr(cat)}>${S.esc(cat.name)}</span></nav>
   <header class="cat-head">
-    <h1>${S.esc(cat.seo.h1)}</h1>
-    <p class="cat-intro">${S.esc(cat.seo.intro)}</p>
-    ${cat.seo.cta ? '<a class="btn btn-primary" href="/#order-quiz" style="display:inline-flex;margin-top:14px">Заповнити анкету</a>' : ''}
+    <h1${S.attrEn(cat.seo.h1_en)}>${S.esc(cat.seo.h1)}</h1>
+    <p class="cat-intro"${S.attrEn(cat.seo.intro_en)}>${S.esc(cat.seo.intro)}</p>
+    ${cat.seo.cta ? '<a class="btn btn-primary" href="/#order-quiz" style="display:inline-flex;margin-top:14px" data-i18n="cat_fill_form">Заповнити анкету</a>' : ''}
   </header>
-  ${cards ? `<div class="products-grid">${cards}</div>` : `<div class="pp-empty"><p>Товарів у цій категорії поки немає. Подивіться інші розділи або замовте виріб індивідуально.</p><a class="btn btn-primary" href="/#order-quiz" style="display:inline-flex">Індивідуальне замовлення</a></div>`}
-  ${others ? `<section class="pp-related"><h2>Інші розділи</h2><div class="pp-chips">${others}</div></section>` : ''}
+  ${cards ? `<div class="products-grid">${cards}</div>` : `<div class="pp-empty"><p data-i18n="cat_empty">Товарів у цій категорії поки немає. Подивіться інші розділи або замовте виріб індивідуально.</p><a class="btn btn-primary" href="/#order-quiz" style="display:inline-flex" data-i18n="footer_order">Індивідуальне замовлення</a></div>`}
+  ${others ? `<section class="pp-related"><h2 data-i18n="cat_other">Інші розділи</h2><div class="pp-chips">${others}</div></section>` : ''}
 </div></main>`;
 
   const ld = [
@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
   ];
 
   S.send(res, 200, S.layout({
-    title: cat.seo.title, description: cat.seo.description, path: cat.path, image: items[0] && items[0].images[0],
+    title: cat.seo.title, titleEn: cat.seo.title_en, description: cat.seo.description, path: cat.path, image: items[0] && items[0].images[0],
     noindex: !items.length, jsonld: ld, body, cats
   }));
 };

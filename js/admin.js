@@ -86,11 +86,7 @@ const Admin = (() => {
         <td><div class="td-actions">
           <button class="td-action" data-id="${esc(o.id)}" onclick="Admin.openOrder(this.dataset.id)">Деталі</button>
           ${_statusSelect(o)}
-          <button class="td-action del" data-id="${esc(o.id)}" onclick="Admin.deleteOrder(this.dataset.id)" title="Видалити замовлення">
-            <svg width="16" height="16" class="icon-delete">
-              <use href="./assets/symbol-defs.svg#icon-trash">
-            </use>
-          </button>
+          <button class="td-action del" data-id="${esc(o.id)}" onclick="Admin.deleteOrder(this.dataset.id)" title="Видалити замовлення">🗑</button>
         </div></td>
       </tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--mute);padding:24px">Замовлень не знайдено</td></tr>';
   }
@@ -207,10 +203,12 @@ const Admin = (() => {
     document.getElementById('pmDesc').value=p?.desc||'';
     document.getElementById('pmDescEn').value=p?.desc_en||'';
     document.getElementById('pmSpecs').value=String(p?.specs||'').replace(/\\n/g,'\n');
+    document.getElementById('pmSpecsEn').value=String(p?.specs_en||'').replace(/\\n/g,'\n');
     document.getElementById('pmBadge').value=p?.badge||'';
     document.getElementById('pmStock').value=p?.stock||'in';
     _fillCats(p?.cat||'decor');
     document.getElementById('pmOptions').value=p?.options?.join(', ')||'';
+    document.getElementById('pmOptionsEn').value=p?.options_en?.join(', ')||'';
     // Галерея: наявні фото товару
     _releasePreviews(); pmItems=(p?.images||[]).map(url=>({url}));
     _renderGallery();
@@ -227,16 +225,20 @@ const Admin = (() => {
       price:+document.getElementById('pmPrice').value||0, old:+document.getElementById('pmOld').value||0,
       short:document.getElementById('pmShort').value.trim(), short_en:document.getElementById('pmShortEn').value.trim(),
       desc:document.getElementById('pmDesc').value.trim(), desc_en:document.getElementById('pmDescEn').value.trim(),
-      specs:document.getElementById('pmSpecs').value.trim(),
+      specs:document.getElementById('pmSpecs').value.trim(), specs_en:document.getElementById('pmSpecsEn').value.trim(),
       badge:document.getElementById('pmBadge').value, stock:document.getElementById('pmStock').value,
       cat:document.getElementById('pmCat').value, options:document.getElementById('pmOptions').value.split(',').map(x=>x.trim()).filter(Boolean),
+      options_en:document.getElementById('pmOptionsEn').value.split(',').map(x=>x.trim()).filter(Boolean),
       images:old?.images||[], reviews:old?.reviews||0, rating:old?.rating||5, left:old?.left||0, addedAt:old?.addedAt||Date.now()
     };
     if(!prod.title||!prod.price){showToast('Заповніть назву і ціну ❗');return;}
+    if(prod.options_en.length && prod.options_en.length!==prod.options.length){showToast('Кількість англійських варіантів ('+prod.options_en.length+') має збігатися з українськими ('+prod.options.length+') ❗',5000);return;}
     if(document.getElementById('pmCat').value==='__new__'){showToast('Створіть нову категорію або оберіть наявну ❗');return;}
     if(!pmItems.length){showToast('Додайте хоча б одне фото ❗');return;}
     const btn=document.querySelector('#productModal .btn-primary'); if(btn){btn.disabled=true;btn.textContent='Збереження…';}
-    try { await MottyDB.saveProduct(prod,pmItems.map(it=>it.file||it.url)); closeProductModal(); renderProducts(); renderDashboard(); showToast('Товар збережено в базі ✓'); }
+    try { await MottyDB.saveProduct(prod,pmItems.map(it=>it.file||it.url)); closeProductModal(); renderProducts(); renderDashboard();
+      if(MottyDB.enColumnsMissing()&&(prod.specs_en||prod.options_en.length)) showToast('Товар збережено, але англійські характеристики й варіанти НЕ збережені: виконайте SQL з файлу supabase-products-en.sql',8000);
+      else showToast('Товар збережено в базі ✓'); }
     catch(e){showToast('Помилка збереження: '+e.message,5000);}
     finally{if(btn){btn.disabled=false;btn.textContent='Зберегти';}}
   }

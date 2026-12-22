@@ -370,6 +370,40 @@ const I18N = {
 
 };
 
+// ── Сторінки товару й категорій, заголовки вкладок ──
+Object.assign(I18N.ua, {
+  page_title: 'Подарунки ручної роботи — купити в Україні | Motty Handmade',
+  page_title_cart: 'Кошик — Motty Handmade',
+  pp_home: 'Головна', pp_share: 'Поділитися', pp_choose_variant: 'Оберіть варіант',
+  pp_trust1: 'Ручна робота, кожен виріб унікальний',
+  pp_trust2: 'Доставка Новою Поштою та Укрпоштою по Україні, самовивіз у Києві',
+  pp_trust3: 'Можемо зробити схожий виріб на замовлення — <a href="/#order-quiz">заповніть анкету</a>',
+  pp_related: 'Вам також сподобається', pp_order_custom: 'Замовити індивідуально', pp_out_of_stock: 'Немає в наявності',
+  pp_to_wish: 'В обране', pp_in_wish: 'В обраному', pp_link_copied: 'Посилання скопійовано',
+  pp_open_page: 'Відкрити сторінку товару',
+  cat_other: 'Інші розділи', cat_empty: 'Товарів у цій категорії поки немає. Подивіться інші розділи або замовте виріб індивідуально.',
+  cat_fill_form: 'Заповнити анкету',
+  pp_404_title: 'Сторінку не знайдено', pp_404_text: 'Можливо, товар уже продано або адреса змінилася.', pp_to_catalog: 'До каталогу'
+});
+Object.assign(I18N.en, {
+  page_title: 'Handmade gifts — buy in Ukraine | Motty Handmade',
+  page_title_cart: 'Cart — Motty Handmade',
+  pp_home: 'Home', pp_share: 'Share', pp_choose_variant: 'Choose a variant',
+  pp_trust1: 'Handmade, every piece is unique',
+  pp_trust2: 'Delivery across Ukraine by Nova Poshta and Ukrposhta, pickup in Kyiv',
+  pp_trust3: 'We can make a similar piece to order — <a href="/#order-quiz">fill in the form</a>',
+  pp_related: 'You may also like', pp_order_custom: 'Order a custom piece', pp_out_of_stock: 'Out of stock',
+  pp_to_wish: 'Add to wishlist', pp_in_wish: 'In wishlist', pp_link_copied: 'Link copied',
+  pp_open_page: 'Open product page',
+  cat_other: 'More sections', cat_empty: 'There are no items in this category yet. Browse other sections or order a custom piece.',
+  cat_fill_form: 'Fill in the form',
+  pp_404_title: 'Page not found', pp_404_text: 'The item may have been sold or the address has changed.', pp_to_catalog: 'To the catalog'
+});
+// Рік у футері — завжди поточний
+['ua', 'en'].forEach(function (l) {
+  I18N[l].footer_copy = I18N[l].footer_copy.replace(/\b20\d\d\b/, String(new Date().getFullYear()));
+});
+
 let currentLang = 'ua';
 try { currentLang = localStorage.getItem('motty_lang') || 'ua'; } catch(e) {}
 
@@ -393,7 +427,13 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang === 'en' ? 'en' : 'uk';
+  // Назва сторінки у вкладці браузера — мовою інтерфейсу
+  if (window.PAGE_TITLES) document.title = window.PAGE_TITLES[lang === 'en' ? 'en' : 'ua'] || document.title;
+  else {
+    const titleKey = document.documentElement.getAttribute('data-title-key');
+    if (titleKey) document.title = t(titleKey);
+  }
   // Re-render dynamic parts
   if (typeof Catalog !== 'undefined' && typeof Catalog.rerenderText === 'function') {
     Catalog.rerenderText();
