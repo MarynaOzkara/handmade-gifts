@@ -85,6 +85,9 @@ html:not([lang="en"]) [data-only="en"] { display: none !important; }
 .card-body-link:hover .card-title { color: var(--acc); }
 .card-wish { cursor: pointer; }
 .pp-wish { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.pp-wish svg { flex-shrink: 0; transition: .2s; }
+.pp-wish svg { flex-shrink: 0; stroke: currentColor; transition: .2s; }
+.pp-wish:hover svg { stroke: #fff; }
 .pp-wish.active { border-color: var(--acc); background: var(--acc-soft); }
 .pp-wish.active svg { fill: var(--acc); }
+.pp-wish.active:hover { background: var(--acc); color: #fff; }
+.pp-wish.active:hover svg { fill: #fff; stroke: #fff; }
